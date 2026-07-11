@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semien Hotel — Piassa, Addis Ababa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1410;
+    --parchment:#F7F0E3;
+    --parchment-2:#EFE5D0;
+    --sienna:#B5451B;
+    --sienna-dark:#8F3714;
+    --eucalyptus:#4C6650;
+    --brass:#C9A961;
+    --line: rgba(27,20,16,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 40px;
+    mix-blend-mode:normal;
+    transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+  }
+  header.scrolled{
+    background:rgba(247,240,227,0.92);
+    backdrop-filter:blur(10px);
+    padding:14px 40px;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--parchment);
+    display:flex; align-items:center; gap:10px;
+    transition:color .35s ease;
+  }
+  header.scrolled .logo{color:var(--ink);}
+  .logo .mark{
+    width:30px;height:30px;border-radius:50%;
+    border:1.5px solid currentColor;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;
+  }
+  nav{display:flex; gap:34px; align-items:center;}
+  nav a{
+    font-size:13.5px; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--parchment); opacity:0.88;
+    transition:opacity .2s ease, color .35s ease;
+    position:relative;
+  }
+  header.scrolled nav a{color:var(--ink);}
+  nav a:hover{opacity:1;}
+  nav a.cta{
+    background:var(--sienna); color:#fff !important; opacity:1;
+    padding:10px 20px; border-radius:2px;
+    letter-spacing:0.05em;
+    transition:background .2s ease;
+  }
+  nav a.cta:hover{background:var(--sienna-dark);}
+  .nav-toggle{display:none;}
+  @media(max-width:860px){
+    nav{display:none;}
+    .nav-toggle{display:block; color:var(--parchment); font-size:22px; background:none;border:none;cursor:pointer;}
+    header.scrolled .nav-toggle{color:var(--ink);}
+    header{padding:18px 20px;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:100vh; min-height:640px;
+    display:flex; align-items:flex-end;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(197,120,60,0.35), transparent 55%),
+      linear-gradient(180deg, #241813 0%, #1B1410 55%, #120c09 100%);
+  }
+  .hero-skyline{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(180deg, transparent 55%, rgba(27,20,16,0.9) 100%),
+      repeating-linear-gradient(90deg, transparent, transparent 46px, rgba(201,169,97,0.05) 46px, rgba(201,169,97,0.05) 48px);
+    opacity:0.9;
+  }
+  .hero-sun{
+    position:absolute;
+    width:520px; height:520px;
+    border-radius:50%;
+    top:8%; right:-8%;
+    background:radial-gradient(circle at 40% 40%, rgba(201,169,97,0.55), rgba(181,69,27,0.18) 60%, transparent 72%);
+    filter:blur(2px);
+    animation:drift 22s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%,100%{transform:translate(0,0);}
+    50%{transform:translate(-20px, 14px);}
+  }
+  .hero-buildings{
+    position:absolute; left:0; right:0; bottom:0; height:46%;
+    display:flex; align-items:flex-end;
+  }
+  .bld{background:#120c09; flex-shrink:0;}
+  .hero-content{
+    position:relative; z-index:3;
+    width:100%;
+    padding:0 40px 88px;
+  }
+  .eyebrow{
+    color:var(--brass);
+    font-size:13px; letter-spacing:0.16em; text-transform:uppercase;
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:22px;
+    opacity:0;
+    animation:riseIn .9s ease .15s forwards;
+  }
+  .eyebrow::before{content:"";width:32px;height:1px;background:var(--brass);}
+  .hero h1{
+    color:var(--parchment);
+    font-size:clamp(44px, 8vw, 104px);
+    line-height:0.98;
+    max-width:900px;
+    opacity:0;
+    animation:riseIn 1s ease .3s forwards;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--sienna);
+    font-weight:300;
+  }
+  .hero-sub{
+    color:rgba(247,240,227,0.72);
+    max-width:440px;
+    font-size:16px;
+    line-height:1.6;
+    margin-top:26px;
+    opacity:0;
+    animation:riseIn 1s ease .5s forwards;
+  }
+  .hero-actions{
+    display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;
+    opacity:0;
+    animation:riseIn 1s ease .65s forwards;
+  }
+  .btn{
+    padding:15px 30px;
+    font-size:13.5px; letter-spacing:0.06em; text-transform:uppercase;
+    border-radius:2px;
+    display:inline-block;
+    transition:transform .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-primary{background:var(--sienna); color:#fff;}
+  .btn-primary:hover{background:var(--sienna-dark); transform:translateY(-2px);}
+  .btn-ghost{border:1px solid rgba(247,240,227,0.4); color:var(--parchment);}
+  .btn-ghost:hover{background:rgba(247,240,227,0.1); transform:translateY(-2px);}
+
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(22px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .hero-scroll{
+    position:absolute; bottom:28px; left:40px; z-index:3;
+    color:rgba(247,240,227,0.6);
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-scroll .line{width:1px;height:34px;background:rgba(247,240,227,0.4); position:relative; overflow:hidden;}
+  .hero-scroll .line::after{
+    content:"";position:absolute; top:-100%; left:0; width:100%; height:100%;
+    background:var(--brass);
+    animation:scrollLine 2.2s ease-in-out infinite;
+  }
+  @keyframes scrollLine{
+    0%{top:-100%;} 50%{top:0;} 100%{top:100%;}
+  }
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{
+    background:var(--ink); color:var(--parchment);
+    padding:16px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    border-top:1px solid rgba(201,169,97,0.25);
+    border-bottom:1px solid rgba(201,169,97,0.25);
+  }
+  .strip-track{
+    display:inline-flex; gap:48px;
+    animation:marquee 32s linear infinite;
+  }
+  .strip span{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:300;
+    font-size:15px; letter-spacing:0.02em; color:rgba(247,240,227,0.75);
+  }
+  .strip span::after{content:"·"; margin-left:48px; color:var(--brass);}
+  @keyframes marquee{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:120px 0;}
+  @media(max-width:640px){.section{padding:76px 0;}}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:40px; margin-bottom:64px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:32px;
+  }
+  @media(max-width:760px){.section-head{flex-direction:column; align-items:flex-start; gap:18px;}}
+  .section-eyebrow{
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--sienna); margin-bottom:14px; font-weight:500;
+  }
+  .section-head h2{font-size:clamp(32px,4.4vw,52px); line-height:1.05; max-width:600px;}
+  .section-head p{max-width:340px; font-size:15px; line-height:1.65; color:rgba(27,20,16,0.65);}
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:72px; align-items:center;
+  }
+  @media(max-width:860px){.about{grid-template-columns:1fr; gap:40px;}}
+  .about-visual{
+    aspect-ratio:4/5;
+    background:
+      linear-gradient(160deg, #6B4A2E 0%, #4C3521 45%, #2A1D13 100%);
+    position:relative; overflow:hidden;
+    border-radius:2px;
+  }
+  .about-visual::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 75% 20%, rgba(201,169,97,0.5), transparent 40%),
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0 2px, transparent 2px 10px);
+  }
+  .about-visual .tag{
+    position:absolute; bottom:24px; left:24px;
+    color:var(--parchment); font-family:'Fraunces',serif; font-style:italic;
+    font-size:19px; max-width:200px; line-height:1.3;
+  }
+  .about-visual .tag small{
+    display:block; font-family:'Inter',sans-serif; font-style:normal;
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--brass); margin-bottom:8px;
+  }
+  .about-body p{font-size:16.5px; line-height:1.75; color:rgba(27,20,16,0.78); margin-bottom:22px;}
+  .about-body p:first-of-type{font-size:19px; color:var(--ink); font-family:'Fraunces',serif; font-weight:400; line-height:1.5;}
+  .about-stats{
+    display:flex; gap:44px; margin-top:40px; flex-wrap:wrap;
+  }
+  .stat b{
+    font-family:'Fraunces',serif; font-size:34px; font-weight:450; color:var(--sienna); display:block;
+  }
+  .stat span{font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(27,20,16,0.6);}
+
+  /* ---------- ROOMS ---------- */
+  .rooms-scroll{
+    display:flex; gap:24px; overflow-x:auto; padding-bottom:20px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .rooms-scroll::-webkit-scrollbar{height:5px;}
+  .rooms-scroll::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+  .room-card{
+    flex:0 0 340px; scroll-snap-align:start;
+    background:#fff; border:1px solid var(--line); border-radius:2px;
+    overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .room-card:hover{transform:translateY(-6px); box-shadow:0 24px 48px -20px rgba(27,20,16,0.25);}
+  .room-img{
+    height:220px;
+    position:relative;
+    background-size:cover; background-position:center;
+  }
+  .room-img.r1{background:linear-gradient(150deg,#8A5A3A,#3D2A1B);}
+  .room-img.r2{background:linear-gradient(150deg,#7A6248,#2E2418);}
+  .room-img.r3{background:linear-gradient(150deg,#916B3E,#402D18);}
+  .room-price{
+    position:absolute; bottom:14px; left:14px;
+    background:rgba(27,20,16,0.85); color:var(--parchment);
+    padding:8px 14px; font-size:13px; letter-spacing:0.03em;
+    border-radius:1px;
+  }
+  .room-price b{color:var(--brass); font-family:'Fraunces',serif; font-size:16px; margin-right:3px;}
+  .room-body{padding:26px;}
+  .room-body h3{font-size:22px; margin-bottom:8px;}
+  .room-body p{font-size:14px; color:rgba(27,20,16,0.62); line-height:1.6; margin-bottom:16px;}
+  .room-meta{
+    display:flex; gap:14px; flex-wrap:wrap; font-size:12px;
+    color:var(--eucalyptus); letter-spacing:0.02em; text-transform:uppercase;
+    border-top:1px solid var(--line); padding-top:16px;
+  }
+
+  /* ---------- AMENITIES ---------- */
+  .amenities-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(max-width:860px){.amenities-grid{grid-template-columns:repeat(2,1fr);}}
+  .amenity{
+    background:var(--parchment);
+    padding:44px 28px;
+    transition:background .3s ease;
+  }
+  .amenity:hover{background:#fff;}
+  .amenity .icon{
+    width:42px; height:42px; margin-bottom:22px;
+    border:1.5px solid var(--sienna); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--sienna); font-size:17px;
+  }
+  .amenity h3{font-size:17px; margin-bottom:8px; font-weight:600; font-family:'Inter',sans-serif;}
+  .amenity p{font-size:13.5px; color:rgba(27,20,16,0.6); line-height:1.55;}
+
+  /* ---------- ROOFTOP BAND (signature) ---------- */
+  .rooftop{
+    position:relative;
+    background:linear-gradient(180deg, #1B1410 0%, #2A1D14 100%);
+    padding:130px 0;
+    overflow:hidden;
+  }
+  .rooftop-pan{
+    position:absolute; top:0; left:0; height:100%; width:220%;
+    display:flex; align-items:flex-end;
+    animation:pan 40s linear infinite;
+    opacity:0.5;
+  }
+  @keyframes pan{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .rooftop-pan .b{background:#0d0906; flex-shrink:0;}
+  .rooftop-content{position:relative; z-index:2; text-align:center;}
+  .rooftop .section-eyebrow{color:var(--brass); justify-content:center; display:flex;}
+  .rooftop h2{
+    color:var(--parchment); font-size:clamp(36px,6vw,68px);
+    max-width:760px; margin:0 auto 24px; line-height:1.08;
+  }
+  .rooftop h2 em{color:var(--sienna); font-style:italic; font-weight:300;}
+  .rooftop p{color:rgba(247,240,227,0.65); max-width:520px; margin:0 auto 40px; font-size:16px; line-height:1.7;}
+
+  /* ---------- DINING / EXPERIENCES ---------- */
+  .experiences{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border-top:1px solid var(--line);
+  }
+  @media(max-width:860px){.experiences{grid-template-columns:1fr;}}
+  .exp{
+    padding:52px 40px; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .experiences .exp:last-child{border-right:none;}
+  .exp .num{
+    font-family:'Fraunces',serif; font-style:italic; color:var(--sienna); font-size:15px; margin-bottom:26px; display:block;
+  }
+  .exp h3{font-size:23px; margin-bottom:14px;}
+  .exp p{font-size:14.5px; color:rgba(27,20,16,0.62); line-height:1.7;}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-wrap{
+    background:var(--parchment-2);
+  }
+  .reviews-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  @media(max-width:860px){.reviews-grid{grid-template-columns:1fr;}}
+  .review{
+    background:var(--parchment); border:1px solid var(--line); padding:34px;
+    display:flex; flex-direction:column; height:100%;
+  }
+  .review .stars{color:var(--brass); font-size:14px; margin-bottom:18px; letter-spacing:2px;}
+  .review p{font-size:15px; line-height:1.7; color:rgba(27,20,16,0.78); flex:1; font-family:'Fraunces',serif; font-style:italic;}
+  .review .who{
+    margin-top:22px; padding-top:18px; border-top:1px solid var(--line);
+    font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase; color:rgba(27,20,16,0.55);
+  }
+
+  /* ---------- LOCATION ---------- */
+  .location{
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+    border:1px solid var(--line);
+  }
+  @media(max-width:860px){.location{grid-template-columns:1fr;}}
+  .loc-map{
+    min-height:400px;
+    background:
+      linear-gradient(rgba(27,20,16,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(27,20,16,0.06) 1px, transparent 1px),
+      linear-gradient(135deg,#EFE5D0,#E2D4B4);
+    background-size:36px 36px, 36px 36px, 100% 100%;
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .loc-pin{
+    width:16px; height:16px; background:var(--sienna); border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);
+    box-shadow:0 0 0 8px rgba(181,69,27,0.15);
+    position:relative;
+  }
+  .loc-pin::after{
+    content:"Semien Hotel";
+    position:absolute; top:-38px; left:50%; transform:translateX(-50%) rotate(45deg);
+    white-space:nowrap; font-size:12px; font-weight:600; background:var(--ink); color:var(--parchment);
+    padding:6px 12px; border-radius:2px;
+  }
+  .loc-body{padding:56px 48px; display:flex; flex-direction:column; justify-content:center;}
+  .loc-body h2{font-size:32px; margin-bottom:20px;}
+  .loc-list{list-style:none; margin-top:24px;}
+  .loc-list li{
+    display:flex; gap:16px; padding:14px 0; border-top:1px solid var(--line);
+    font-size:14.5px; color:rgba(27,20,16,0.72);
+  }
+  .loc-list li b{color:var(--ink); min-width:130px; display:inline-block; font-weight:600;}
+
+  /* ---------- BOOKING CTA ---------- */
+  .cta-band{
+    background:var(--sienna); color:#fff;
+    padding:90px 0;
+    text-align:center;
+  }
+  .cta-band h2{font-size:clamp(30px,4.5vw,50px); margin-bottom:20px; color:#fff;}
+  .cta-band p{max-width:440px; margin:0 auto 36px; opacity:0.9; line-height:1.6;}
+  .cta-band .btn-ghost{border-color:rgba(255,255,255,0.5); color:#fff;}
+  .cta-band .btn-ghost:hover{background:rgba(255,255,255,0.14);}
+  .cta-band .btn-primary{background:var(--ink);}
+  .cta-band .btn-primary:hover{background:#000;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:rgba(247,240,227,0.7); padding:76px 0 32px;}
+  .foot-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:48px;
+    padding-bottom:56px; border-bottom:1px solid rgba(247,240,227,0.12);
+  }
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr; gap:36px;}}
+  .foot-grid h4{
+    color:var(--parchment); font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+    margin-bottom:20px; font-family:'Inter',sans-serif; font-weight:600;
+  }
+  .foot-grid p, .foot-grid a{
+    display:block; font-size:14px; line-height:2; color:rgba(247,240,227,0.6);
+    transition:color .2s ease;
+  }
+  .foot-grid a:hover{color:var(--brass);}
+  .foot-logo{
+    font-family:'Fraunces',serif; font-size:24px; color:var(--parchment); margin-bottom:16px;
+  }
+  .foot-bottom{
+    display:flex; justify-content:space-between; padding-top:28px; font-size:12.5px;
+    color:rgba(247,240,227,0.4); flex-wrap:wrap; gap:12px;
+  }
+
+  /* ---------- MOBILE MENU ---------- */
+  .mobile-menu{
+    position:fixed; inset:0; background:var(--ink); z-index:200;
+    display:flex; flex-direction:column; justify-content:center; align-items:center; gap:28px;
+    transform:translateY(-100%); transition:transform .4s ease;
+  }
+  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu a{color:var(--parchment); font-family:'Fraunces',serif; font-size:28px;}
+  .mobile-menu .close{position:absolute; top:24px; right:28px; font-size:26px; color:var(--parchment); background:none;border:none;cursor:pointer;}
+
+  ::selection{background:var(--sienna); color:#fff;}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <a href="#top" class="logo"><span class="mark">S</span> Semien Hotel</a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#dining">Dining</a>
+    <a href="#location">Location</a>
+    <a href="#book" class="cta">Book Now</a>
+  </nav>
+  <button class="nav-toggle" onclick="document.getElementById('mobileMenu').classList.add('open')">☰</button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="#about" onclick="document.getElementById('mobileMenu').classList.remove('open')">About</a>
+  <a href="#rooms" onclick="document.getElementById('mobileMenu').classList.remove('open')">Rooms</a>
+  <a href="#amenities" onclick="document.getElementById('mobileMenu').classList.remove('open')">Amenities</a>
+  <a href="#dining" onclick="document.getElementById('mobileMenu').classList.remove('open')">Dining</a>
+  <a href="#location" onclick="document.getElementById('mobileMenu').classList.remove('open')">Location</a>
+  <a href="#book" onclick="document.getElementById('mobileMenu').classList.remove('open')">Book Now</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-sun"></div>
+  <div class="hero-buildings" id="heroBuildings"></div>
+  <div class="hero-skyline"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Piassa · Addis Ababa · Est. hospitality since 1988</div>
+    <h1>The city, seen<br>from <em>above</em>.</h1>
+    <p class="hero-sub">A landmark hotel in the heart of old Piassa — 60 rooms, a rooftop that watches over Addis Ababa, and hospitality that's been a fixture of the neighborhood for decades.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn btn-primary">Check Availability</a>
+      <a href="#rooms" class="btn btn-ghost">View Rooms</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="line"></div>Scroll</div>
+</section>
+
+<div class="strip">
+  <div class="strip-track" id="marqueeTrack">
+    <span>60 Individually Furnished Rooms</span>
+    <span>Rooftop Panoramic Lounge</span>
+    <span>Free Airport Shuttle</span>
+    <span>À La Carte Restaurant</span>
+    <span>Full Gym &amp; Sauna</span>
+    <span>Free WiFi Throughout</span>
+    <span>Conference &amp; Event Hall</span>
+  </div>
+</div>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about">
+      <div class="about-visual">
+        <div class="tag"><small>Since the late 1980s</small>A family-run landmark in the middle of Addis</div>
+      </div>
+      <div class="about-body">
+        <p>Semien Hotel has sat at the heart of Piassa for nearly four decades — not a chain outpost, but a hotel with a family behind it and a neighborhood around it.</p>
+        <p>What began as a modest guesthouse near the Bahir Dar highway has grown into a 60-room hotel with a restaurant, gym, sauna, and one of the best rooftop views in the city — while keeping the warmth and personality that regulars come back for. Piassa's markets, embassies, and cathedrals are all a short walk away.</p>
+        <p>We're not trying to be the biggest hotel in Addis Ababa. We're trying to be the one that remembers your name.</p>
+        <div class="about-stats">
+          <div class="stat"><b>60</b><span>Guest Rooms</span></div>
+          <div class="stat"><b>4.1</b><span>Guest Rating</span></div>
+          <div class="stat"><b>24/7</b><span>Front Desk</span></div>
+          <div class="stat"><b>~35</b><span>Years in Piassa</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rooms" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Accommodation</div>
+        <h2>Rooms built for<br>rest, not just sleep.</h2>
+      </div>
+      <p>Every room is individually furnished with a private balcony, satellite TV, and a modern bathroom — wall-to-wall carpet and quiet included.</p>
+    </div>
+
+    <div class="rooms-scroll">
+      <div class="room-card">
+        <div class="room-img r1"><div class="room-price"><b>$70</b>/ night</div></div>
+        <div class="room-body">
+          <h3>King City View</h3>
+          <p>A separate sitting area, king bed, and a balcony looking out over Piassa's rooftops.</p>
+          <div class="room-meta"><span>2 Guests</span><span>City View</span><span>Breakfast Incl.</span></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img r2"><div class="room-price"><b>$44</b>/ night</div></div>
+        <div class="room-body">
+          <h3>Classic Double</h3>
+          <p>Compact and comfortable, with everything you need and nothing you don't — our most-booked room.</p>
+          <div class="room-meta"><span>2 Guests</span><span>Free WiFi</span><span>Balcony</span></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img r3"><div class="room-price"><b>$90</b>/ night</div></div>
+        <div class="room-body">
+          <h3>Executive Suite</h3>
+          <p>The largest layout in the house, with a soaking tub, work desk, and priority rooftop seating.</p>
+          <div class="room-meta"><span>2–3 Guests</span><span>Soaking Tub</span><span>Safe</span></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img r1" style="background:linear-gradient(150deg,#6E7A5C,#2A3324);"><div class="room-price"><b>$55</b>/ night</div></div>
+        <div class="room-body">
+          <h3>Twin Room</h3>
+          <p>Two beds, one balcony — well suited to colleagues traveling together or family visits.</p>
+          <div class="room-meta"><span>2 Guests</span><span>Twin Beds</span><span>Refrigerator</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="amenities" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">On The Property</div>
+        <h2>Everything within<br>the walls.</h2>
+      </div>
+      <p>From an early workout to a late dinner, you shouldn't have to leave the building to get through your day.</p>
+    </div>
+  </div>
+  <div class="amenities-grid">
+    <div class="amenity"><div class="icon">◐</div><h3>Rooftop Lounge</h3><p>360° views over Addis, big screens for match days, and a bar that opens into the evening.</p></div>
+    <div class="amenity"><div class="icon">✦</div><h3>Restaurant</h3><p>À la carte international menu and a full wine list, served in a warm dining room.</p></div>
+    <div class="amenity"><div class="icon">✚</div><h3>Gym &amp; Sauna</h3><p>Full equipment, experienced trainers on hand, and a sauna to finish the session.</p></div>
+    <div class="amenity"><div class="icon">▣</div><h3>Meeting Hall</h3><p>500 sqm of event and conference space for weddings, meetings, and company offsites.</p></div>
+    <div class="amenity"><div class="icon">↺</div><h3>Airport Shuttle</h3><p>Complimentary transfers to and from Bole International, arranged 24 hours ahead.</p></div>
+    <div class="amenity"><div class="icon">✎</div><h3>Front Desk 24/7</h3><p>Round-the-clock reception, express check-in/out, and currency exchange on request.</p></div>
+    <div class="amenity"><div class="icon">≡</div><h3>Laundry Service</h3><p>Same-day laundry and dry cleaning available throughout your stay.</p></div>
+    <div class="amenity"><div class="icon">◈</div><h3>Massage &amp; Spa</h3><p>A quiet treatment room downstairs — simple, well-priced, and genuinely relaxing.</p></div>
+  </div>
+</section>
+
+<section class="rooftop">
+  <div class="rooftop-pan" id="rooftopPan"></div>
+  <div class="wrap rooftop-content">
+    <div class="section-eyebrow">The Signature</div>
+    <h2>One rooftop.<br>The <em>whole</em> city.</h2>
+    <p>Watch the sun set over Piassa, catch the match on the big screen, or just sit with a macchiato and let Addis Ababa spread out beneath you.</p>
+    <a href="#book" class="btn btn-primary">Reserve a Rooftop Table</a>
+  </div>
+</section>
+
+<section class="section" id="dining" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Dining &amp; Gathering</div>
+        <h2>Beyond the room.</h2>
+      </div>
+    </div>
+  </div>
+  <div class="experiences">
+    <div class="exp">
+      <span class="num">Morning</span>
+      <h3>Complimentary Breakfast</h3>
+      <p>A hot buffet served daily from 6:00–10:00 AM — eggs, injera, grilled items, and strong Ethiopian coffee.</p>
+    </div>
+    <div class="exp">
+      <span class="num">Evening</span>
+      <h3>À La Carte Restaurant</h3>
+      <p>Classic international dishes and a full wine list, served in a dining room built for long conversations.</p>
+    </div>
+    <div class="exp">
+      <span class="num">Anytime</span>
+      <h3>Events &amp; Weddings</h3>
+      <p>Our multipurpose hall hosts weddings, corporate strategy sessions, and everything sized in between.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews-wrap">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Guests Say</div>
+        <h2>What Piassa<br>thinks of us.</h2>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"The staff are friendly and attentive, the food is fresh and affordable, and the general manager makes sure everything runs smoothly."</p>
+        <div class="who">Family Traveler</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★☆</div>
+        <p>"Stayed sixteen days and it was very well — I really appreciated the whole experience."</p>
+        <div class="who">Extended Stay Guest</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★☆</div>
+        <p>"Rooms are simple, but this isn't a place you spend much time indoors — the restaurant downstairs has a full, good menu."</p>
+        <div class="who">Business Traveler</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="location" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Find Us</div>
+        <h2>Right in the middle of Piassa.</h2>
+      </div>
+    </div>
+    <div class="location">
+      <div class="loc-map"><div class="loc-pin"></div></div>
+      <div class="loc-body">
+        <h2>Getting here is easy.</h2>
+        <p style="color:rgba(27,20,16,0.65); line-height:1.7; font-size:15px;">Set in the historic Piassa district, a short walk from St. George's Cathedral and the city's museums — with an airport shuttle for everything further out.</p>
+        <ul class="loc-list">
+          <li><b>Address</b> Piassa, Addis Ababa, Ethiopia</li>
+          <li><b>Phone</b> +251 111 550 067</li>
+          <li><b>From Bole Airport</b> ~26 min by car (10.7 km)</li>
+          <li><b>Check-in</b> After 12:30 PM</li>
+          <li><b>Check-out</b> Before 10:00 AM</li>
+          <li><b>Nearby</b> St. George's Cathedral, Sheger Park, Yekatit 12 Monument</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="book">
+  <div class="wrap">
+    <h2>Your room in Piassa is waiting.</h2>
+    <p>Call ahead or send us your dates — our front desk will confirm your room and arrange your airport pickup.</p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a href="tel:+251111550067" class="btn btn-primary">Call +251 111 550 067</a>
+      <a href="#" class="btn btn-ghost">Request a Reservation</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Semien Hotel</div>
+        <p>A landmark hotel in Piassa, Addis Ababa — 60 rooms, a rooftop above the city, and hospitality that's been a fixture of the neighborhood for nearly four decades.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#rooms">Rooms</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#dining">Dining</a>
+        <a href="#location">Location</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Piassa, Addis Ababa</p>
+        <a href="tel:+251111550067">+251 111 550 067</a>
+        <p>Front desk open 24/7</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Breakfast · 6:00–10:00 AM</p>
+        <p>Check-in · After 12:30 PM</p>
+        <p>Check-out · Before 10:00 AM</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Semien Hotel, Piassa. All rights reserved.</span>
+      <span>Design concept — not the hotel's official site</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive:true });
+
+  // build hero skyline procedurally
+  (function(){
+    const container = document.getElementById('heroBuildings');
+    const n = 34;
+    let html = '';
+    for(let i=0;i<n;i++){
+      const w = 24 + Math.random()*46;
+      const h = 30 + Math.random()*180;
+      html += `<div class="bld" style="width:${w}px;height:${h}px;margin-right:${Math.random()>0.7?0:2}px;"></div>`;
+    }
+    container.innerHTML = html;
+  })();
+
+  // build rooftop panorama skyline (doubled for seamless loop)
+  (function(){
+    const container = document.getElementById('rooftopPan');
+    const n = 60;
+    let html = '';
+    for(let i=0;i<n;i++){
+      const w = 20 + Math.random()*40;
+      const h = 60 + Math.random()*260;
+      html += `<div class="b" style="width:${w}px;height:${h}px;margin-right:3px;"></div>`;
+    }
+    container.innerHTML = html + html;
+  })();
+
+  // duplicate marquee content for seamless loop
+  (function(){
+    const track = document.getElementById('marqueeTrack');
+    track.innerHTML += track.innerHTML;
+  })();
+</script>
+
+</body>
+</html>
+
